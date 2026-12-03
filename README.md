@@ -58,7 +58,7 @@ erDiagram
 
 - アプリケーション：http://localhost
 - phpMyAdmin：http://localhost:8080
-- Vite：http://localhost:5173
+- Vite（開発サーバー起動時）：http://localhost:5173
 
 ## 環境構築
 
@@ -90,43 +90,64 @@ cd task-manager-app7
 cp .env.example .env
 ```
 
-### 3. Composerパッケージをインストールする
+### 3. データベース接続設定を変更する
+
+`.env` ファイルを開き、データベースの設定を以下のように変更します。
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=mysql
+DB_PORT=3306
+DB_DATABASE=laravel
+DB_USERNAME=sail
+DB_PASSWORD=password
+```
+
+### 4. Composerパッケージをインストールする
 
 ```bash
 composer install
 ```
 
-### 4. Dockerコンテナを起動する
+### 5. Dockerコンテナを起動する
 
 ```bash
 ./vendor/bin/sail up -d
 ```
 
-### 5. アプリケーションキーを作成する
+### 6. アプリケーションキーを作成する
 
 ```bash
 ./vendor/bin/sail artisan key:generate
 ```
 
-### 6. データベースのテーブルを作成する
+### 7. データベースのテーブルを作成する
 
 ```bash
 ./vendor/bin/sail artisan migrate
 ```
 
-### 7. npmパッケージをインストールする
+### 8. npmパッケージをインストールする
 
 ```bash
 ./vendor/bin/sail npm install
 ```
 
-### 8. フロントエンドのファイルをビルドする
+### 9. フロントエンドのファイルをビルドする
 
 ```bash
 ./vendor/bin/sail npm run build
 ```
 
-### 9. アプリケーションにアクセスする
+開発中にViteの開発サーバーを使用する場合は、別のターミナルを開き、以下を実行します。
+
+```bash
+./vendor/bin/sail npm run dev
+```
+
+開発サーバーを停止するときは、ターミナルで `Ctrl + C` を押します。
+
+### 10. アプリケーションにアクセスする
 
 ブラウザを開き、以下のURLにアクセスします。
 
